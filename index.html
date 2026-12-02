@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Foodie - Online Food Ordering</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+    html { scroll-behavior: smooth; }
+    body { background: #fffaf5; color: #292524; }
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 18px 8%; background: white; position: sticky; top: 0; z-index: 10;
+      box-shadow: 0 2px 12px #00000012;
+    }
+    .logo { font-size: 27px; font-weight: 800; color: #e4572e; }
+    .logo span { color: #292524; }
+    nav a { color: #292524; text-decoration: none; margin-left: 22px; font-weight: bold; }
+    nav a:hover { color: #e4572e; }
+    .hero {
+      min-height: 360px; padding: 75px 8%; display: flex; align-items: center;
+      background: linear-gradient(100deg, #fff0df, #ffe1cf);
+    }
+    .hero-content { max-width: 570px; }
+    .hero h1 { font-size: clamp(36px, 5vw, 55px); margin-bottom: 15px; color: #292524; }
+    .hero h1 span { color: #e4572e; }
+    .hero p { font-size: 18px; line-height: 1.6; margin-bottom: 24px; }
+    button {
+      border: 0; border-radius: 25px; padding: 11px 20px; cursor: pointer;
+      background: #e4572e; color: white; font-weight: bold; transition: .2s;
+    }
+    button:hover { background: #bd3d1c; transform: translateY(-1px); }
+    .menu { padding: 55px 8%; }
+    h2 { text-align: center; font-size: 32px; margin-bottom: 12px; }
+    .section-intro { text-align: center; color: #78716c; margin-bottom: 28px; }
+    .food-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .food-card {
+      background: white; border-radius: 14px; overflow: hidden;
+      box-shadow: 0 4px 16px #00000012; transition: .2s;
+    }
+    .food-card:hover { transform: translateY(-5px); }
+    .food-card img { width: 100%; height: 190px; object-fit: cover; display: block; }
+    .food-info { padding: 18px; }
+    .food-info h3 { margin-bottom: 8px; }
+    .food-info p { color: #78716c; font-size: 14px; min-height: 36px; line-height: 1.4; }
+    .food-bottom { display: flex; justify-content: space-between; align-items: center; margin-top: 15px; }
+    .price { color: #e4572e; font-size: 19px; font-weight: bold; }
+    .cart { padding: 45px 8%; background: #fff0df; }
+    .cart-box { max-width: 760px; margin: auto; background: white; padding: 22px; border-radius: 14px; }
+    #cart-items { list-style: none; margin: 15px 0; }
+    #cart-items li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #eee; }
+    .cart-total { text-align: right; font-size: 21px; font-weight: bold; margin: 18px 0; }
+    .empty { color: #78716c; text-align: center; padding: 10px; }
+    .about, .contact { padding: 42px 8%; text-align: center; }
+    .about p { max-width: 680px; margin: auto; line-height: 1.7; color: #57534e; }
+    .contact { background: #292524; color: white; }
+    .contact p { margin: 9px; color: #e7e5e4; }
+    footer { background: #1c1917; color: white; text-align: center; padding: 18px; font-size: 14px; }
+    @media (max-width: 800px) {
+      header { flex-direction: column; gap: 14px; }
+      nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+      nav a { margin: 0 5px; }
+      .food-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero { padding-top: 55px; padding-bottom: 55px; }
+    }
+    @media (max-width: 540px) {
+      .food-grid { grid-template-columns: 1fr; }
+      .food-card img { height: 210px; }
+      .menu, .cart { padding-left: 5%; padding-right: 5%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">Foodie<span>.</span></div>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#menu">Menu</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a href="#cart">Cart (<span id="cart-count">0</span>)</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <h1>Delicious Food,<br><span>Delivered Fast!</span></h1>
+      <p>Fresh, tasty and affordable meals delivered to your doorstep. Choose your favourite food and order easily.</p>
+      <button onclick="document.getElementById('menu').scrollIntoView()">Explore Menu</button>
+    </div>
+  </section>
+
+  <section class="menu" id="menu">
+    <h2>Our Popular Menu</h2>
+    <p class="section-intro">Choose your favourite dish and add it to your cart.</p>
+    <div class="food-grid">
+      <article class="food-card">
+        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800" alt="Cheese burger">
+        <div class="food-info"><h3>Cheese Burger</h3><p>Juicy burger with cheese, lettuce and fresh vegetables.</p>
+          <div class="food-bottom"><span class="price">₹149</span><button onclick="addToCart('Cheese Burger',149)">Add to Cart</button></div>
+        </div>
+      </article>
+      <article class="food-card">
+        <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=800" alt="Pizza">
+        <div class="food-info"><h3>Margherita Pizza</h3><p>Classic pizza topped with cheese and delicious herbs.</p>
+          <div class="food-bottom"><span class="price">₹249</span><button onclick="addToCart('Margherita Pizza',249)">Add to Cart</button></div>
+        </div>
+      </article>
+      <article class="food-card">
+        <img src="https://images.unsplash.com/photo-1563379091339-03246963d96c?w=800" alt="Chicken biryani">
+        <div class="food-info"><h3>Chicken Biryani</h3><p>Flavourful basmati rice cooked with spices and chicken.</p>
+          <div class="food-bottom"><span class="price">₹199</span><button onclick="addToCart('Chicken Biryani',199)">Add to Cart</button></div>
+        </div>
+      </article>
+      <article class="food-card">
+        <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=800" alt="Grilled sandwich">
+        <div class="food-info"><h3>Grilled Sandwich</h3><p>Toasted sandwich filled with vegetables and cheese.</p>
+          <div class="food-bottom"><span class="price">₹99</span><button onclick="addToCart('Grilled Sandwich',99)">Add to Cart</button></div>
+        </div>
+      </article>
+      <article class="food-card">
+        <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=800" alt="Chocolate cake">
+        <div class="food-info"><h3>Chocolate Cake</h3><p>Soft chocolate cake for a sweet and tasty treat.</p>
+          <div class="food-bottom"><span class="price">₹129</span><button onclick="addToCart('Chocolate Cake',129)">Add to Cart</button></div>
+        </div>
+      </article>
+      <article class="food-card">
+        <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?w=800" alt="Fresh juice">
+        <div class="food-info"><h3>Fresh Fruit Juice</h3><p>Refreshing fruit juice made for a perfect meal.</p>
+          <div class="food-bottom"><span class="price">₹79</span><button onclick="addToCart('Fresh Fruit Juice',79)">Add to Cart</button></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="cart" id="cart">
+    <h2>Your Shopping Cart</h2>
+    <p class="section-intro">Review your items before placing a demo order.</p>
+    <div class="cart-box">
+      <ul id="cart-items"><li class="empty">Your cart is empty.</li></ul>
+      <div class="cart-total">Total: ₹<span id="cart-total">0</span></div>
+      <button onclick="placeOrder()">Place Order</button>
+      <button onclick="clearCart()" style="background:#57534e; margin-left:8px;">Clear Cart</button>
+      <p id="order-message" role="status" style="margin-top:15px;color:#16803c;"></p>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <h2>About Foodie</h2>
+    <p>Foodie is a simple online food ordering website where customers can explore popular dishes, add food items to a cart and view the total amount. Our goal is to make food selection easy and convenient.</p>
+  </section>
+
+  <section class="contact" id="contact">
+    <h2>Contact Us</h2>
+    <p>Email: foodie@example.com</p>
+    <p>Phone: +91 98765 43210</p>
+    <p>Location: Chennai, Tamil Nadu</p>
+  </section>
+
+  <footer><p>© 2026 Foodie | Online Food Ordering Website</p></footer>
+
+  <script>
+    const cart = [];
+
+    function addToCart(name, price) {
+      const existing = cart.find(item => item.name === name);
+      if (existing) existing.quantity++;
+      else cart.push({ name, price, quantity: 1 });
+      renderCart();
+      document.getElementById('order-message').textContent = '';
+    }
+
+    function renderCart() {
+      const list = document.getElementById('cart-items');
+      list.innerHTML = '';
+      if (cart.length === 0) {
+        list.innerHTML = '<li class="empty">Your cart is empty.</li>';
+      } else {
+        cart.forEach((item, index) => {
+          const li = document.createElement('li');
+          const name = document.createElement('span');
+          name.textContent = `${item.name} × ${item.quantity}`;
+          const amount = document.createElement('span');
+          amount.textContent = `₹${item.price * item.quantity}`;
+          const remove = document.createElement('button');
+          remove.textContent = 'Remove';
+          remove.style.padding = '6px 12px';
+          remove.onclick = () => { cart.splice(index, 1); renderCart(); };
+          li.append(name, amount, remove);
+          list.appendChild(li);
+        });
+      }
+      const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+      const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+      document.getElementById('cart-count').textContent = count;
+      document.getElementById('cart-total').textContent = total;
+    }
+
+    function clearCart() {
+      cart.length = 0;
+      renderCart();
+      document.getElementById('order-message').textContent = '';
+    }
+
+    function placeOrder() {
+      if (cart.length === 0) {
+        alert('Please add at least one food item to your cart.');
+        return;
+      }
+      const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+      alert(`Thank you! Your demo order has been placed. Total: ₹${total}`);
+      clearCart();
+      document.getElementById('order-message').textContent =
+        'Your demo order was confirmed. No payment or delivery request was sent.';
+    }
+  </script>
+</body>
+</html>
